@@ -19,6 +19,7 @@ The primary goal of `rules_verilog` is to provide only the most **foundational**
 - `hdrs` (`.vh`, `.svh`) — Verilog/SystemVerilog header files
 - `includes` — include search paths (auto-derived from `hdrs` locations + explicit paths)
 - `data` — data files needed during compilation or simulation
+- `defines` — preprocessor macros, as `NAME: VALUE`
 - `deps` — other `verilog_library` targets
 - `library` — Verilog/SystemVerilog library name (defaults to the target's name)
 - `top_module` — the local top module of this library (optional; empty string means "unspecified")
@@ -31,7 +32,7 @@ and propagates a transitive `VerilogInfo` provider that downstream rules can con
 Add to `MODULE.bazel`:
 
 ```starlark
-bazel_dep(name = "rules_verilog", version = "1.4.3")
+bazel_dep(name = "rules_verilog", version = "1.5.0")
 ```
 
 ## Usage

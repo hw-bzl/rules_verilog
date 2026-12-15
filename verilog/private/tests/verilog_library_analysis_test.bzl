@@ -15,6 +15,7 @@ def _leaf_provider_test_impl(ctx):
     asserts.equals(env, ["leaf.sv"], _file_basenames(info.srcs.to_list()))
     asserts.equals(env, ["leaf.svh"], _file_basenames(info.hdrs.to_list()))
     asserts.equals(env, ["leaf.dat"], _file_basenames(info.data.to_list()))
+    asserts.equals(env, {}, info.defines)
     asserts.equals(env, "leaf", info.library)
     asserts.equals(env, [], info.deps.to_list())
     asserts.equals(env, "", info.standard)
@@ -74,6 +75,24 @@ def _explicit_includes_test_impl(ctx):
     includes = info.includes.to_list()
     has_extra = any(["extra_inc" in inc for inc in includes])
     asserts.true(env, has_extra, "Expected 'extra_inc' in includes, got: %s" % includes)
+
+    return analysistest.end(env)
+
+def _defines_test_impl(ctx):
+    env = analysistest.begin(ctx)
+    target = analysistest.target_under_test(env)
+    info = target[VerilogInfo]
+
+    # The location is expanded against `data`; the rest is kept as written.
+    asserts.equals(
+        env,
+        {
+            "DATA_FILE": "\"verilog/private/tests/leaf.dat\"",
+            "WIDTH": "8",
+            "WITH_FEATURE": "",
+        },
+        info.defines,
+    )
 
     return analysistest.end(env)
 
@@ -205,6 +224,7 @@ leaf_provider_test = analysistest.make(_leaf_provider_test_impl)
 transitive_deps_test = analysistest.make(_transitive_deps_test_impl)
 custom_library_test = analysistest.make(_custom_library_test_impl)
 legacy_standard_test = analysistest.make(_legacy_standard_test_impl)
+defines_test = analysistest.make(_defines_test_impl)
 explicit_includes_test = analysistest.make(_explicit_includes_test_impl)
 top_module_explicit_test = analysistest.make(_top_module_explicit_test_impl)
 top_module_default_test = analysistest.make(_top_module_default_test_impl)
@@ -250,6 +270,11 @@ def verilog_library_test_suite(name):
     explicit_includes_test(
         name = name + "_explicit_includes",
         target_under_test = ":with_includes",
+    )
+
+    defines_test(
+        name = name + "_defines",
+        target_under_test = ":with_defines",
     )
 
     top_module_explicit_test(
@@ -303,6 +328,7 @@ def verilog_library_test_suite(name):
             name + "_custom_library",
             name + "_legacy_standard",
             name + "_explicit_includes",
+            name + "_defines",
             name + "_top_module_explicit",
             name + "_top_module_default",
             name + "_pure_verilog_single_provider",

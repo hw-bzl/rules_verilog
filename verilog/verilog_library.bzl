@@ -32,6 +32,11 @@ def _verilog_library_impl(ctx):
     else:
         pkg_includes = [inc for inc in ctx.attr.includes if inc]
 
+    defines = {
+        name: ctx.expand_location(value, targets = ctx.attr.data)
+        for name, value in ctx.attr.defines.items()
+    }
+
     return [
         VerilogInfo(
             srcs = depset(ctx.files.srcs),
@@ -39,6 +44,7 @@ def _verilog_library_impl(ctx):
             includes = depset(hdr_includes + pkg_includes),
             library = ctx.attr.library or ctx.label.name,
             data = depset(ctx.files.data),
+            defines = defines,
             standard = ctx.attr.standard,
             top_module = ctx.attr.top_module,
             deps = depset(dep_infos, order = "postorder", transitive = [d.deps for d in dep_infos]),
@@ -71,6 +77,13 @@ verilog_library = rule(
         "data": attr.label_list(
             doc = "Data files needed during compilation or simulation.",
             allow_files = True,
+        ),
+        "defines": attr.string_dict(
+            doc = ("Preprocessor macros, as `NAME: VALUE`. An empty value " +
+                   "defines `NAME` alone. Values are subject to location " +
+                   "expansion against `data`. A macro is defined for the whole " +
+                   "design a tool reads this library into, not only for the " +
+                   "sources of this target."),
         ),
         "deps": attr.label_list(
             doc = "Other verilog_library targets this design depends on.",

@@ -42,6 +42,17 @@ verilog_library(
 )
 
 verilog_library(
+    name = "with_defines",
+    srcs = ["dep_a.sv"],
+    data = ["leaf.dat"],
+    defines = {
+        "DATA_FILE": "\"$(execpath leaf.dat)\"",
+        "WIDTH": "8",
+        "WITH_FEATURE": "",
+    },
+)
+
+verilog_library(
     name = "explicit_top_module",
     srcs = [
         "dep_a.sv",
