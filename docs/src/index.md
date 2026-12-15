@@ -88,6 +88,7 @@ verilog_library(
         ":core",
     ],
     data = ["rom_init.hex"],
+    defines = {"ROM_INIT": "\"$(execpath rom_init.hex)\""},
     top_module = "soc_top",
 )
 ```

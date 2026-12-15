@@ -5,6 +5,7 @@ def _verilog_info_init(
         srcs = None,
         hdrs = None,
         data = None,
+        defines = None,
         includes = None,
         library = "",
         standard = "",
@@ -28,6 +29,8 @@ def _verilog_info_init(
         srcs: depset[File] of Verilog/SV sources. Defaults to `depset()`.
         hdrs: depset[File] of `.vh` / `.svh` headers. Defaults to `depset()`.
         data: depset[File] of runtime data files. Defaults to `depset()`.
+        defines: dict[str, str] of preprocessor macros, as name to value.
+            Defaults to `{}`.
         includes: depset[str] of include search paths. Defaults to `depset()`.
         library: str Verilog/SV library name. Defaults to `""`.
         standard: str Verilog/SV standard version. Defaults to `""`.
@@ -42,6 +45,7 @@ def _verilog_info_init(
     """
     return {
         "data": data if data != None else depset(),
+        "defines": defines if defines != None else {},
         "deps": deps if deps != None else depset(),
         "hdrs": hdrs if hdrs != None else depset(),
         "includes": includes if includes != None else depset(),
@@ -56,6 +60,11 @@ VerilogInfo, _new_verilog_info = provider(
     doc = "Verilog/SystemVerilog compilation information.",
     fields = {
         "data": "depset[File]: Data files needed during compilation for this target.",
+        "defines": ("dict[str, str]: Preprocessor macros this target defines, " +
+                    "as name to value. An empty value defines the name alone. " +
+                    "A macro given to a tool is defined for every file it " +
+                    "reads, so consumers apply the macros of each target in " +
+                    "`deps` as well as these."),
         "deps": "depset[VerilogInfo]: Transitive dependency providers.",
         "hdrs": "depset[File]: Verilog/SV header files for this target.",
         "includes": "depset[str]: Include search paths for this target.",
