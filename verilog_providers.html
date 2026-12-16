@@ -166,7 +166,7 @@
 <pre>
 load("@rules_verilog//verilog:verilog_info.bzl", "VerilogInfo")
 
-VerilogInfo(*, <a href="#VerilogInfo-_init-srcs">srcs</a>, <a href="#VerilogInfo-_init-hdrs">hdrs</a>, <a href="#VerilogInfo-_init-data">data</a>, <a href="#VerilogInfo-_init-includes">includes</a>, <a href="#VerilogInfo-_init-library">library</a>, <a href="#VerilogInfo-_init-standard">standard</a>, <a href="#VerilogInfo-_init-top_module">top_module</a>, <a href="#VerilogInfo-_init-deps">deps</a>, <a href="#VerilogInfo-_init-vhdl_deps">vhdl_deps</a>)
+VerilogInfo(*, <a href="#VerilogInfo-_init-srcs">srcs</a>, <a href="#VerilogInfo-_init-hdrs">hdrs</a>, <a href="#VerilogInfo-_init-data">data</a>, <a href="#VerilogInfo-_init-defines">defines</a>, <a href="#VerilogInfo-_init-includes">includes</a>, <a href="#VerilogInfo-_init-library">library</a>, <a href="#VerilogInfo-_init-standard">standard</a>, <a href="#VerilogInfo-_init-top_module">top_module</a>, <a href="#VerilogInfo-_init-deps">deps</a>, <a href="#VerilogInfo-_init-vhdl_deps">vhdl_deps</a>)
 </pre>
 <p>Verilog/SystemVerilog compilation information.</p>
 <p><strong>CONSTRUCTOR PARAMETERS</strong></p>
@@ -174,6 +174,7 @@ VerilogInfo(*, <a href="#VerilogInfo-_init-srcs">srcs</a>, <a href="#VerilogInfo
 <tr><td style="text-align: left"><a id="VerilogInfo-_init-srcs"></a>srcs</td><td style="text-align: left">depset[File] of Verilog/SV sources. Defaults to <code>depset()</code>.</td><td style="text-align: left"><code>None</code></td></tr>
 <tr><td style="text-align: left"><a id="VerilogInfo-_init-hdrs"></a>hdrs</td><td style="text-align: left">depset[File] of <code>.vh</code> / <code>.svh</code> headers. Defaults to <code>depset()</code>.</td><td style="text-align: left"><code>None</code></td></tr>
 <tr><td style="text-align: left"><a id="VerilogInfo-_init-data"></a>data</td><td style="text-align: left">depset[File] of runtime data files. Defaults to <code>depset()</code>.</td><td style="text-align: left"><code>None</code></td></tr>
+<tr><td style="text-align: left"><a id="VerilogInfo-_init-defines"></a>defines</td><td style="text-align: left">dict[str, str] of preprocessor macros, as name to value. Defaults to <code>{}</code>.</td><td style="text-align: left"><code>None</code></td></tr>
 <tr><td style="text-align: left"><a id="VerilogInfo-_init-includes"></a>includes</td><td style="text-align: left">depset[str] of include search paths. Defaults to <code>depset()</code>.</td><td style="text-align: left"><code>None</code></td></tr>
 <tr><td style="text-align: left"><a id="VerilogInfo-_init-library"></a>library</td><td style="text-align: left">str Verilog/SV library name. Defaults to <code>""</code>.</td><td style="text-align: left"><code>""</code></td></tr>
 <tr><td style="text-align: left"><a id="VerilogInfo-_init-standard"></a>standard</td><td style="text-align: left">str Verilog/SV standard version. Defaults to <code>""</code>.</td><td style="text-align: left"><code>""</code></td></tr>
@@ -185,6 +186,7 @@ VerilogInfo(*, <a href="#VerilogInfo-_init-srcs">srcs</a>, <a href="#VerilogInfo
 <p><strong>FIELDS</strong></p>
 <div class="table-wrapper"><table><thead><tr><th style="text-align: left">Name</th><th style="text-align: left">Description</th></tr></thead><tbody>
 <tr><td style="text-align: left"><a id="VerilogInfo-data"></a>data</td><td style="text-align: left">depset[File]: Data files needed during compilation for this target.</td></tr>
+<tr><td style="text-align: left"><a id="VerilogInfo-defines"></a>defines</td><td style="text-align: left">dict[str, str]: Preprocessor macros this target defines, as name to value. An empty value defines the name alone. A macro given to a tool is defined for every file it reads, so consumers apply the macros of each target in <code>deps</code> as well as these.</td></tr>
 <tr><td style="text-align: left"><a id="VerilogInfo-deps"></a>deps</td><td style="text-align: left">depset[VerilogInfo]: Transitive dependency providers.</td></tr>
 <tr><td style="text-align: left"><a id="VerilogInfo-hdrs"></a>hdrs</td><td style="text-align: left">depset[File]: Verilog/SV header files for this target.</td></tr>
 <tr><td style="text-align: left"><a id="VerilogInfo-includes"></a>includes</td><td style="text-align: left">depset[str]: Include search paths for this target.</td></tr>

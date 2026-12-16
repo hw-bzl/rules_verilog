@@ -228,6 +228,7 @@ verilog_library(
         ":core",
     ],
     data = ["rom_init.hex"],
+    defines = {"ROM_INIT": "\"$(execpath rom_init.hex)\""},
     top_module = "soc_top",
 )
 </code></pre>
@@ -265,7 +266,8 @@ downstream rules.</li>
 <pre>
 load("@rules_verilog//verilog:verilog_library.bzl", "verilog_library")
 
-verilog_library(<a href="verilog_library.html#verilog_library-name">name</a>, <a href="verilog_library.html#verilog_library-deps">deps</a>, <a href="verilog_library.html#verilog_library-srcs">srcs</a>, <a href="verilog_library.html#verilog_library-data">data</a>, <a href="verilog_library.html#verilog_library-hdrs">hdrs</a>, <a href="verilog_library.html#verilog_library-includes">includes</a>, <a href="verilog_library.html#verilog_library-library">library</a>, <a href="verilog_library.html#verilog_library-standard">standard</a>, <a href="verilog_library.html#verilog_library-top_module">top_module</a>, <a href="verilog_library.html#verilog_library-vhdl_deps">vhdl_deps</a>)
+verilog_library(<a href="verilog_library.html#verilog_library-name">name</a>, <a href="verilog_library.html#verilog_library-deps">deps</a>, <a href="verilog_library.html#verilog_library-srcs">srcs</a>, <a href="verilog_library.html#verilog_library-data">data</a>, <a href="verilog_library.html#verilog_library-hdrs">hdrs</a>, <a href="verilog_library.html#verilog_library-defines">defines</a>, <a href="verilog_library.html#verilog_library-includes">includes</a>, <a href="verilog_library.html#verilog_library-library">library</a>, <a href="verilog_library.html#verilog_library-standard">standard</a>, <a href="verilog_library.html#verilog_library-top_module">top_module</a>,
+                <a href="verilog_library.html#verilog_library-vhdl_deps">vhdl_deps</a>)
 </pre>
 <p>Collect Verilog/SystemVerilog design units into a library target.</p>
 <p><strong>ATTRIBUTES</strong></p>
@@ -275,6 +277,7 @@ verilog_library(<a href="verilog_library.html#verilog_library-name">name</a>, <a
 <tr><td style="text-align: left"><a id="verilog_library-srcs"></a>srcs</td><td style="text-align: left">Verilog or SystemVerilog sources.</td><td style="text-align: left"><a href="https://bazel.build/concepts/labels">List of labels</a></td><td style="text-align: left">optional</td><td style="text-align: left"><code>[]</code></td></tr>
 <tr><td style="text-align: left"><a id="verilog_library-data"></a>data</td><td style="text-align: left">Data files needed during compilation or simulation.</td><td style="text-align: left"><a href="https://bazel.build/concepts/labels">List of labels</a></td><td style="text-align: left">optional</td><td style="text-align: left"><code>[]</code></td></tr>
 <tr><td style="text-align: left"><a id="verilog_library-hdrs"></a>hdrs</td><td style="text-align: left">Verilog or SystemVerilog headers.</td><td style="text-align: left"><a href="https://bazel.build/concepts/labels">List of labels</a></td><td style="text-align: left">optional</td><td style="text-align: left"><code>[]</code></td></tr>
+<tr><td style="text-align: left"><a id="verilog_library-defines"></a>defines</td><td style="text-align: left">Preprocessor macros, as <code>NAME: VALUE</code>. An empty value defines <code>NAME</code> alone. Values are subject to location expansion against <code>data</code>. A macro is defined for the whole design a tool reads this library into, not only for the sources of this target.</td><td style="text-align: left"><a href="https://bazel.build/rules/lib/dict">Dictionary: String -&gt; String</a></td><td style="text-align: left">optional</td><td style="text-align: left"><code>{}</code></td></tr>
 <tr><td style="text-align: left"><a id="verilog_library-includes"></a>includes</td><td style="text-align: left">Additional include search paths, relative to this package.</td><td style="text-align: left">List of strings</td><td style="text-align: left">optional</td><td style="text-align: left"><code>[]</code></td></tr>
 <tr><td style="text-align: left"><a id="verilog_library-library"></a>library</td><td style="text-align: left">Verilog/SystemVerilog library name this target compiles into. Defaults to the target's name.</td><td style="text-align: left">String</td><td style="text-align: left">optional</td><td style="text-align: left"><code>""</code></td></tr>
 <tr><td style="text-align: left"><a id="verilog_library-standard"></a>standard</td><td style="text-align: left">Verilog/SystemVerilog standard version. Empty string means not specified; consumer rules apply their default.</td><td style="text-align: left">String</td><td style="text-align: left">optional</td><td style="text-align: left"><code>""</code></td></tr>
@@ -292,7 +295,7 @@ verilog_library(<a href="verilog_library.html#verilog_library-name">name</a>, <a
 <pre>
 load("@rules_verilog//verilog:verilog_info.bzl", "VerilogInfo")
 
-VerilogInfo(*, <a href="verilog_providers.html#VerilogInfo-_init-srcs">srcs</a>, <a href="verilog_providers.html#VerilogInfo-_init-hdrs">hdrs</a>, <a href="verilog_providers.html#VerilogInfo-_init-data">data</a>, <a href="verilog_providers.html#VerilogInfo-_init-includes">includes</a>, <a href="verilog_providers.html#VerilogInfo-_init-library">library</a>, <a href="verilog_providers.html#VerilogInfo-_init-standard">standard</a>, <a href="verilog_providers.html#VerilogInfo-_init-top_module">top_module</a>, <a href="verilog_providers.html#VerilogInfo-_init-deps">deps</a>, <a href="verilog_providers.html#VerilogInfo-_init-vhdl_deps">vhdl_deps</a>)
+VerilogInfo(*, <a href="verilog_providers.html#VerilogInfo-_init-srcs">srcs</a>, <a href="verilog_providers.html#VerilogInfo-_init-hdrs">hdrs</a>, <a href="verilog_providers.html#VerilogInfo-_init-data">data</a>, <a href="verilog_providers.html#VerilogInfo-_init-defines">defines</a>, <a href="verilog_providers.html#VerilogInfo-_init-includes">includes</a>, <a href="verilog_providers.html#VerilogInfo-_init-library">library</a>, <a href="verilog_providers.html#VerilogInfo-_init-standard">standard</a>, <a href="verilog_providers.html#VerilogInfo-_init-top_module">top_module</a>, <a href="verilog_providers.html#VerilogInfo-_init-deps">deps</a>, <a href="verilog_providers.html#VerilogInfo-_init-vhdl_deps">vhdl_deps</a>)
 </pre>
 <p>Verilog/SystemVerilog compilation information.</p>
 <p><strong>CONSTRUCTOR PARAMETERS</strong></p>
@@ -300,6 +303,7 @@ VerilogInfo(*, <a href="verilog_providers.html#VerilogInfo-_init-srcs">srcs</a>,
 <tr><td style="text-align: left"><a id="VerilogInfo-_init-srcs"></a>srcs</td><td style="text-align: left">depset[File] of Verilog/SV sources. Defaults to <code>depset()</code>.</td><td style="text-align: left"><code>None</code></td></tr>
 <tr><td style="text-align: left"><a id="VerilogInfo-_init-hdrs"></a>hdrs</td><td style="text-align: left">depset[File] of <code>.vh</code> / <code>.svh</code> headers. Defaults to <code>depset()</code>.</td><td style="text-align: left"><code>None</code></td></tr>
 <tr><td style="text-align: left"><a id="VerilogInfo-_init-data"></a>data</td><td style="text-align: left">depset[File] of runtime data files. Defaults to <code>depset()</code>.</td><td style="text-align: left"><code>None</code></td></tr>
+<tr><td style="text-align: left"><a id="VerilogInfo-_init-defines"></a>defines</td><td style="text-align: left">dict[str, str] of preprocessor macros, as name to value. Defaults to <code>{}</code>.</td><td style="text-align: left"><code>None</code></td></tr>
 <tr><td style="text-align: left"><a id="VerilogInfo-_init-includes"></a>includes</td><td style="text-align: left">depset[str] of include search paths. Defaults to <code>depset()</code>.</td><td style="text-align: left"><code>None</code></td></tr>
 <tr><td style="text-align: left"><a id="VerilogInfo-_init-library"></a>library</td><td style="text-align: left">str Verilog/SV library name. Defaults to <code>""</code>.</td><td style="text-align: left"><code>""</code></td></tr>
 <tr><td style="text-align: left"><a id="VerilogInfo-_init-standard"></a>standard</td><td style="text-align: left">str Verilog/SV standard version. Defaults to <code>""</code>.</td><td style="text-align: left"><code>""</code></td></tr>
@@ -311,6 +315,7 @@ VerilogInfo(*, <a href="verilog_providers.html#VerilogInfo-_init-srcs">srcs</a>,
 <p><strong>FIELDS</strong></p>
 <div class="table-wrapper"><table><thead><tr><th style="text-align: left">Name</th><th style="text-align: left">Description</th></tr></thead><tbody>
 <tr><td style="text-align: left"><a id="VerilogInfo-data"></a>data</td><td style="text-align: left">depset[File]: Data files needed during compilation for this target.</td></tr>
+<tr><td style="text-align: left"><a id="VerilogInfo-defines"></a>defines</td><td style="text-align: left">dict[str, str]: Preprocessor macros this target defines, as name to value. An empty value defines the name alone. A macro given to a tool is defined for every file it reads, so consumers apply the macros of each target in <code>deps</code> as well as these.</td></tr>
 <tr><td style="text-align: left"><a id="VerilogInfo-deps"></a>deps</td><td style="text-align: left">depset[VerilogInfo]: Transitive dependency providers.</td></tr>
 <tr><td style="text-align: left"><a id="VerilogInfo-hdrs"></a>hdrs</td><td style="text-align: left">depset[File]: Verilog/SV header files for this target.</td></tr>
 <tr><td style="text-align: left"><a id="VerilogInfo-includes"></a>includes</td><td style="text-align: left">depset[str]: Include search paths for this target.</td></tr>
